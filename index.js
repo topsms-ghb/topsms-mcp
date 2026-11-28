@@ -8,7 +8,7 @@ import { z } from 'zod'
 const BASE = (process.env.TOPSMS_BASE_URL || 'https://www.topsms.cz').replace(/\/$/, '')
 const CLIENT_ID = process.env.TOPSMS_CLIENT_ID || ''
 const SECRET = process.env.TOPSMS_SECRET || ''
-const VERSION = '1.1.3'
+const VERSION = '1.2.0'
 
 async function api(method, path, body, extraHeaders = {}) {
   if (!CLIENT_ID || !SECRET) {
@@ -71,6 +71,27 @@ server.tool(
   'Get delivery status of a sent message (queued, sent, delivered, failed, expired) with timestamps, errorMessage and machine-readable errorCode (expired, undelivered, rejected, deleted, unknown, repeated_failure, not_sent), by message id or external id.',
   { id: z.string().min(3).describe('Message id or externalId returned when sending.') },
   wrap(({ id }) => api('GET', `/api/sms/status/${encodeURIComponent(id)}`)),
+)
+
+server.tool(
+  'list_messages',
+  'List sent messages of the account, newest first, with status, price, timestamps and errorCode. Filters: period, status, recipient, sender, bulk job. For the next page pass cursor = next_cursor from the previous result.',
+  {
+    since: z.string().optional().describe('From (inclusive): date 2026-11-01 or ISO 8601 date-time.'),
+    until: z.string().optional().describe('Until (exclusive); a date includes that whole day.'),
+    status: z.string().optional().describe('delivered, sent, failed, expired, queued, pending; comma-separated.'),
+    to: z.string().optional().describe('Recipient phone number in international format.'),
+    from: z.string().optional().describe('Sender ID.'),
+    job_id: z.string().optional().describe('Only messages of one bulk job.'),
+    limit: z.number().int().min(1).max(200).optional().describe('Messages per page (default 50).'),
+    cursor: z.string().optional().describe('next_cursor from the previous call.'),
+  },
+  wrap((args) => {
+    const qs = new URLSearchParams()
+    for (const [k, v] of Object.entries(args)) if (v !== undefined && v !== null && v !== '') qs.set(k, String(v))
+    const q = qs.toString()
+    return api('GET', `/api/sms/messages${q ? '?' + q : ''}`)
+  }),
 )
 
 server.tool(

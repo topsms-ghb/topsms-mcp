@@ -31,6 +31,7 @@ There are two ways to connect:
 | `send_sms` | Send one SMS (number, text, optional sender name, optional `send_at` to schedule, optional idempotency key) |
 | `send_bulk_sms` | Same text to up to 500 numbers; over 50 recipients it is queued and returns a `jobId` |
 | `get_message_status` | Delivery status of a message (queued, sent, delivered, failed, expired) |
+| `list_messages` | Sent messages, newest first, filtered by period, status, recipient, sender or bulk job |
 | `get_bulk_job` | Progress of a queued or scheduled send |
 | `cancel_scheduled` | Cancel a scheduled send (the price is returned to credit) |
 | `verify_send` | Send a one-time verification code (OTP) by SMS |
@@ -39,7 +40,7 @@ There are two ways to connect:
 | `get_pricing` | Public price list (no credentials needed) |
 | `list_whatsapp_templates` | Approved WhatsApp templates (beta; hosted server only, WhatsApp must be enabled on the account) |
 
-The npm package provides the first nine tools; the hosted server provides all ten.
+The npm package provides the first ten tools; the hosted server provides all eleven.
 
 ## Example prompts
 
