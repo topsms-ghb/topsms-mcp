@@ -132,7 +132,7 @@ Current prices: https://topsms.eu/pricing (EUR) · https://www.topsms.cz/cenik (
 
 - MCP server setup: https://topsms.eu/mcp (English) · https://topsms.eu/de/mcp (Deutsch) · https://www.topsms.cz/api-integrace/mcp (česky)
 - Guides: https://topsms.eu/blog/sms-mcp-server-claude-chatgpt · https://topsms.eu/blog/sms-mcp-server-ai-agents-eu
-- API docs: https://topsms.eu/docs (English) · https://topsms.eu/de/docs (Deutsch) · https://www.topsms.cz/api-integrace/rest-api (česky) · OpenAPI: https://topsms.eu/openapi.yaml
+- API docs: [SMS API documentation](https://topsms.eu/docs) (English) · [SMS-API Dokumentation](https://topsms.eu/de/docs) (Deutsch) · [SMS API](https://www.topsms.cz/api-integrace/rest-api) (česky) · OpenAPI: https://topsms.eu/openapi.yaml
 - Pricing: https://topsms.eu/pricing · https://www.topsms.cz/cenik · https://topsms.eu/pricing.json
 - npm: https://www.npmjs.com/package/topsms-mcp
 - Support: info@topsms.eu
